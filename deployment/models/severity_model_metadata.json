@@ -1,0 +1,78 @@
+{
+  "model_type": "HistGradientBoostingClassifier",
+  "target": "Severity",
+  "training_rows": 300000,
+  "test_rows": 60000,
+  "features": [
+    "Hour",
+    "Month",
+    "DayOfWeek",
+    "State",
+    "Weather_Condition",
+    "Temperature(F)",
+    "Humidity(%)",
+    "Pressure(in)",
+    "Visibility(mi)",
+    "Wind_Speed(mph)",
+    "Precipitation(in)",
+    "Distance(mi)",
+    "Amenity",
+    "Bump",
+    "Crossing",
+    "Give_Way",
+    "Junction",
+    "Railway",
+    "Roundabout",
+    "Station",
+    "Stop",
+    "Traffic_Calming",
+    "Traffic_Signal",
+    "Is_Night",
+    "Is_Weekend",
+    "Rush_Hour",
+    "Weather_Risk_Score",
+    "Infrastructure_Count"
+  ],
+  "accuracy": 0.6026,
+  "weighted_f1": 0.6441658823645645,
+  "macro_f1": 0.3235666667790259,
+  "classification_report": {
+    "1": {
+      "precision": 0.0019654946494867876,
+      "recall": 0.2,
+      "f1-score": 0.0038927335640138406,
+      "support": 45.0
+    },
+    "2": {
+      "precision": 0.8588255377261864,
+      "recall": 0.5348287134238712,
+      "f1-score": 0.6591657249545522,
+      "support": 37627.0
+    },
+    "3": {
+      "precision": 0.5471852889906689,
+      "recall": 0.7180533751962324,
+      "f1-score": 0.6210816263190565,
+      "support": 22295.0
+    },
+    "4": {
+      "precision": 0.005124450951683748,
+      "recall": 0.42424242424242425,
+      "f1-score": 0.010126582278481013,
+      "support": 33.0
+    },
+    "accuracy": 0.6026,
+    "macro avg": {
+      "precision": 0.35327519307950644,
+      "recall": 0.46928112821563195,
+      "f1-score": 0.3235666667790259,
+      "support": 60000.0
+    },
+    "weighted avg": {
+      "precision": 0.7419130346701802,
+      "recall": 0.6026,
+      "f1-score": 0.6441658823645645,
+      "support": 60000.0
+    }
+  }
+}

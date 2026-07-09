@@ -1,0 +1,119 @@
+# Example: Advanced Models Configuration
+# This file shows what the configuration would look like with multiple models
+
+{
+  "active_model": "severity_model_gbt",
+  "models": [
+    {
+      "id": "severity_model",
+      "name": "Random Forest Severity Predictor",
+      "description": "Random Forest classifier predicting accident severity (1-4) with original features",
+      "model_type": "RandomForestClassifier",
+      "file": "severity_model_rf.joblib",
+      "metadata_file": "severity_model_rf_metadata.json",
+      "accuracy": 0.8017,
+      "is_active": false
+    },
+    {
+      "id": "severity_model_gbt",
+      "name": "Gradient Boosting Severity Predictor",
+      "description": "GBT binary classifier for Low vs High severity prediction (best accuracy)",
+      "model_type": "GBTClassifier",
+      "file": "severity_model.joblib",
+      "metadata_file": "severity_model_metadata.json",
+      "accuracy": 0.8414,
+      "is_active": true
+    },
+    {
+      "id": "severity_model_pca",
+      "name": "Random Forest (PCA) Predictor",
+      "description": "RF with dimensionality reduction (PCA - faster inference)",
+      "model_type": "RandomForestClassifier",
+      "file": "severity_model_pca.joblib",
+      "metadata_file": "severity_model_pca_metadata.json",
+      "accuracy": 0.7976,
+      "is_active": true
+    },
+    {
+      "id": "distance_predictor",
+      "name": "Accident Distance Predictor",
+      "description": "Linear Regression model predicting accident impact distance",
+      "model_type": "LinearRegression",
+      "file": "distance_model.joblib",
+      "metadata_file": "distance_model_metadata.json",
+      "accuracy": 1.0,
+      "is_active": false
+    }
+  ]
+}
+
+# FIELD DESCRIPTIONS:
+# 
+# active_model (string)
+#   - The ID of the model to be used for predictions
+#   - Must match one of the model IDs in the models list
+#   - Example: "severity_model_gbt"
+#
+# models (array)
+#   - List of all available ML models
+#   - Each model is an object with the following fields:
+#
+#   id (string)
+#     - Unique identifier for the model
+#     - Must be unique within the array
+#     - Used to reference the model (active_model field)
+#
+#   name (string)
+#     - Human-readable name displayed in the UI
+#     - Should be descriptive and clear
+#
+#   description (string)
+#     - Detailed explanation of what the model does
+#     - Helps users understand the model's purpose
+#
+#   model_type (string)
+#     - The ML algorithm/class name (for reference)
+#     - Examples: "RandomForestClassifier", "GBTClassifier", "LinearRegression"
+#
+#   file (string)
+#     - Filename of the .joblib model file
+#     - Located in deployment/models/ directory
+#     - Must exist for the model to be loadable
+#
+#   metadata_file (string)
+#     - Filename of the model metadata JSON file
+#     - Located in deployment/models/ directory
+#     - Contains training info, metrics, features, etc.
+#
+#   accuracy (float)
+#     - Model accuracy score on test set (0.0 to 1.0)
+#     - Displayed in the UI for comparison
+#     - Helps users understand model performance
+#
+#   is_active (boolean)
+#     - Whether this model is available for use
+#     - true = model can be selected and used
+#     - false = model is disabled/archived
+#     - Can be toggled in the notebook UI
+#
+#
+# EXAMPLE SCENARIOS:
+#
+# 1. Use default model (severity_model):
+#    - active_model: "severity_model"
+#    - Only severity_model has is_active: true
+#
+# 2. Multiple active models:
+#    - Several models with is_active: true
+#    - Useful when testing or comparing models
+#    - Users select which one to use from dropdown
+#
+# 3. Archive old model:
+#    - Set is_active: false
+#    - Configuration preserved but model not available
+#    - No deletion needed - can reactivate later
+#
+# 4. Add new model:
+#    - Add new entry to models array
+#    - Initially set is_active: false
+#    - Test in notebook before setting to true

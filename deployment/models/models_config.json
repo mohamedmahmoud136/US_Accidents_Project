@@ -1,0 +1,18 @@
+{
+  "active_model": "severity_model",
+  "models": [
+    {
+      "id": "severity_model",
+      "name": "Accident Severity Predictor",
+      "description": "Predicts accident severity level (1-4)",
+      "task": "Multiclass severity classification",
+      "version": "1.0",
+      "model_type": "HistGradientBoostingClassifier",
+      "file": "severity_model.joblib",
+      "metadata_file": "severity_model_metadata.json",
+      "accuracy": 0.6026,
+      "is_active": true,
+      "notes": "Live deployment model for accident severity prediction"
+    }
+  ]
+}
