@@ -1,0 +1,56 @@
+# =============================================================================
+# US Accidents Project - .gitignore
+# =============================================================================
+
+# ======================== Python ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# ======================== Virtual Environments ========================
+.venv/
+venv/
+ENV/
+env/
+
+# ======================== Datasets (too large for GitHub) ========================
+*.csv
+*.zip
+*.gz
+*.tar
+*.tar.gz
+*.parquet
+*.h5
+*.hdf5
+
+# ======================== IDE / Editor ========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ======================== Jupyter ========================
+.ipynb_checkpoints/
+
+# ======================== Type Stubs (dev tooling) ========================
+typings/
+
+# ======================== Environment / Secrets ========================
+.env
+.env.*
+*.pem
+*.key
+
+# ======================== OS Files ========================
+*.log
+*.tmp
